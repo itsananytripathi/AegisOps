@@ -1,0 +1,117 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: aegisops
+      POSTGRES_USER: aegisops
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aegisops -d aegisops"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - internal
+
+  # Private, stateless, version-pinned Google Workspace MCP Resource Server.
+  # NO local reference folder required when WORKSPACE_MCP_IMAGE points to a pinned registry image.
+  # Holds ZERO refresh tokens: AegisOps PostgreSQL is the single authoritative refresh-token store
+  # and injects short-lived per-user Google access tokens via Authorization: Bearer.
+  # `list_spreadsheets` is disabled so `drive.readonly` is NOT required (ID/URL access only).
+  workspace-mcp:
+    image: ${WORKSPACE_MCP_IMAGE:-ghcr.io/taylorwilsdon/google_workspace_mcp:2.10.2@sha256:e245aad8ef09e3408eec2e81e81ebbbfecb276edce4bfa49d473b7a6a382ca6f}
+    restart: unless-stopped
+    environment:
+      PORT: "8001"
+      WORKSPACE_MCP_HOST: "0.0.0.0"
+      MCP_ENABLE_OAUTH21: "true"
+      EXTERNAL_OAUTH21_PROVIDER: "true"
+      WORKSPACE_MCP_STATELESS_MODE: "true"
+      WORKSPACE_MCP_PERMISSIONS: "gmail:readonly+drafts sheets:readonly calendar:full"
+      WORKSPACE_MCP_DISABLED_TOOLS: "list_spreadsheets,send_gmail_message,modify_gmail_message_labels,batch_modify_gmail_message_labels,manage_gmail_label,manage_gmail_filter,create_spreadsheet,modify_sheet_values,manage_calendar,manage_out_of_office,manage_focus_time"
+      # Token validation cache TTL (seconds, 0=disabled/strictest revocation, upstream caps at 300).
+      # Default 8 workers eliminates 5-way and 8-way burst shedding at TTL=0 (EXP-19).
+      WORKSPACE_MCP_TOKEN_VALIDATION_CACHE_TTL: ${WORKSPACE_MCP_TOKEN_VALIDATION_CACHE_TTL:-0}
+      WORKSPACE_MCP_TOKEN_VALIDATION_WORKERS: ${WORKSPACE_MCP_TOKEN_VALIDATION_WORKERS:-8}
+      GOOGLE_OAUTH_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_OAUTH_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://127.0.0.1:8001/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    # No `ports:` published: unreachable from host/internet.
+    # Needs `public` for outbound HTTPS egress to Google APIs (www.googleapis.com, etc.)
+    # and `internal` to accept private calls from aegisops-api.
+    networks:
+      - internal
+      - public
+
+  aegisops-api:
+    build:
+      context: .
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      workspace-mcp:
+        condition: service_started
+    environment:
+      # Defaults to production (fail-closed HTTPS + secure cookies).
+      # Set APP_ENV=development and COOKIE_SECURE=false in your local .env for HTTP loopback OAuth.
+      APP_ENV: ${APP_ENV:-production}
+      APP_HOST: 0.0.0.0
+      APP_PORT: "8000"
+      APP_SECRET_KEY: ${APP_SECRET_KEY:?Set APP_SECRET_KEY (>=32 chars) in .env}
+      TOKEN_ENCRYPTION_KEY: ${TOKEN_ENCRYPTION_KEY:?Set TOKEN_ENCRYPTION_KEY (>=32 chars) in .env}
+      DATABASE_URL: postgresql+psycopg://aegisops:${POSTGRES_PASSWORD}@postgres:5432/aegisops
+      WORKSPACE_MCP_MODE: http
+      WORKSPACE_MCP_URL: http://workspace-mcp:8001/mcp
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+      GOOGLE_OAUTH_REDIRECT_URI: ${GOOGLE_OAUTH_REDIRECT_URI:-http://127.0.0.1:8000/workspace/oauth/callback}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4o-mini}
+      ALLOWED_CORS_ORIGINS: ${ALLOWED_CORS_ORIGINS:-http://localhost:8501}
+      COOKIE_SECURE: ${COOKIE_SECURE:-true}
+    command: >
+      sh -c "alembic upgrade head && uvicorn aegisops.main:app --host 0.0.0.0 --port 8000"
+    ports:
+      - "127.0.0.1:8000:8000"
+    networks:
+      - internal
+      - public
+
+  aegisops-ui:
+    build:
+      context: .
+    restart: unless-stopped
+    depends_on:
+      aegisops-api:
+        condition: service_healthy
+    environment:
+      AEGISOPS_API_BASE_URL: http://aegisops-api:8000
+    command: >
+      streamlit run src/aegisops/experience/streamlit_app.py
+      --server.address 0.0.0.0 --server.port 8501 --server.headless true
+    ports:
+      - "127.0.0.1:8501:8501"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8501/_stcore/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    networks:
+      - public
+      - internal
+
+volumes:
+  postgres_data:
+
+networks:
+  internal:
+    internal: true
+  public:

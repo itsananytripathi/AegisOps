@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+
+# Secrets and local state
+.env
+.env.*
+!.env.example
+*client_secret*.json
+*credentials*.json
+*service_account*.json
+*token*.json
+token.json
+credentials.json
+*.db
+*.sqlite3
+
+# Temporary upstream reference repositories (never commit into AegisOps)
+google_workspace_mcp-main/
+Google-Workspace-Agent-main/
+AegisOps-References/
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/

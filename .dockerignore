@@ -1,0 +1,24 @@
+# Exclude upstream temporary reference folders from container build context
+google_workspace_mcp-main/
+Google-Workspace-Agent-main/
+AegisOps-References/
+
+# Local dev state, secrets, git history, caches
+.git/
+.gitignore
+.env
+.env.*
+!.env.example
+*client_secret*.json
+token.json
+credentials.json
+*.db
+*.sqlite3
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+tests/
+docs/

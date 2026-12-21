@@ -1,0 +1,85 @@
+services:
+  # Private, stateless, version-pinned MCP Resource Server.
+  # Build/mirror `taylorwilsdon/google_workspace_mcp` v2.10.2 into your container registry
+  # and reference it via image URL — no local reference folders required at deploy time.
+  - type: pserv
+    name: aegisops-workspace-mcp
+    runtime: image
+    image:
+      url: ghcr.io/taylorwilsdon/google_workspace_mcp:2.10.2@sha256:e245aad8ef09e3408eec2e81e81ebbbfecb276edce4bfa49d473b7a6a382ca6f
+    plan: starter
+    envVars:
+      - key: PORT
+        value: "8001"
+      - key: WORKSPACE_MCP_HOST
+        value: "0.0.0.0"
+      - key: MCP_ENABLE_OAUTH21
+        value: "true"
+      - key: EXTERNAL_OAUTH21_PROVIDER
+        value: "true"
+      - key: WORKSPACE_MCP_STATELESS_MODE
+        value: "true"
+      - key: WORKSPACE_MCP_PERMISSIONS
+        value: "gmail:readonly+drafts sheets:readonly calendar:full"
+      - key: WORKSPACE_MCP_DISABLED_TOOLS
+        value: "list_spreadsheets,send_gmail_message,modify_gmail_message_labels,batch_modify_gmail_message_labels,manage_gmail_label,manage_gmail_filter,create_spreadsheet,modify_sheet_values,manage_calendar,manage_out_of_office,manage_focus_time"
+      - key: GOOGLE_OAUTH_CLIENT_ID
+        sync: false
+      - key: GOOGLE_OAUTH_CLIENT_SECRET
+        sync: false
+
+  - type: web
+    name: aegisops-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: starter
+    healthCheckPath: /health
+    preDeployCommand: alembic upgrade head
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: aegisops-postgres
+          property: connectionString
+      - key: APP_SECRET_KEY
+        generateValue: true
+      - key: TOKEN_ENCRYPTION_KEY
+        generateValue: true
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: WORKSPACE_MCP_MODE
+        value: http
+      - key: WORKSPACE_MCP_URL
+        value: http://aegisops-workspace-mcp:8001/mcp
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: GOOGLE_OAUTH_REDIRECT_URI
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-4o-mini
+      - key: ALLOWED_CORS_ORIGINS
+        sync: false
+
+  - type: web
+    name: aegisops-ui
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: starter
+    dockerCommand: >
+      streamlit run src/aegisops/experience/streamlit_app.py
+      --server.address 0.0.0.0 --server.port 8501 --server.headless true
+    healthCheckPath: /_stcore/health
+    envVars:
+      - key: AEGISOPS_API_BASE_URL
+        sync: false
+
+databases:
+  - name: aegisops-postgres
+    databaseName: aegisops
+    user: aegisops
+    plan: starter

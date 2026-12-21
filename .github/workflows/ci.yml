@@ -60,7 +60,7 @@ jobs:
       - name: Run real PostgreSQL verification suite
         env:
           AEGISOPS_TEST_POSTGRES_URL: postgresql+psycopg://aegisops:testpassword@127.0.0.1:5432/aegisops_test
-        run: pytest -v -m postgres
+        run: pytest tests/postgres -v -m postgres
 
   docker-build:
     runs-on: ubuntu-latest

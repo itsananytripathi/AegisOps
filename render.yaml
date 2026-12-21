@@ -23,6 +23,10 @@ services:
         value: "gmail:readonly+drafts sheets:readonly calendar:full"
       - key: WORKSPACE_MCP_DISABLED_TOOLS
         value: "list_spreadsheets,send_gmail_message,modify_gmail_message_labels,batch_modify_gmail_message_labels,manage_gmail_label,manage_gmail_filter,create_spreadsheet,modify_sheet_values,manage_calendar,manage_out_of_office,manage_focus_time"
+      - key: WORKSPACE_MCP_TOKEN_VALIDATION_CACHE_TTL
+        value: "0"
+      - key: WORKSPACE_MCP_TOKEN_VALIDATION_WORKERS
+        value: "8"
       - key: GOOGLE_OAUTH_CLIENT_ID
         sync: false
       - key: GOOGLE_OAUTH_CLIENT_SECRET

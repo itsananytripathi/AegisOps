@@ -12,7 +12,6 @@ from aegisops.connect.workspace_mcp import (
     StreamableHTTPWorkspaceMCPClient,
     WorkspaceMCPError,
 )
-from aegisops.experience.streamlit_app import _proposal_widget_key
 from aegisops.see.context import WorkspaceContext
 from aegisops.see.retriever import (
     WorkspaceContextRetriever,
@@ -27,6 +26,8 @@ from aegisops.think.planner import DeterministicPlanner
 
 
 def test_streamlit_proposal_widget_keys_unique_and_deterministic() -> None:
+    from aegisops.experience.streamlit_app import _proposal_widget_key
+
     p1_v1 = {"workflow_id": "wf_1", "action_id": "act_a", "version": 1}
     p1_v2 = {"workflow_id": "wf_1", "action_id": "act_a", "version": 2}
     p2_v1 = {"workflow_id": "wf_1", "action_id": "act_b", "version": 1}

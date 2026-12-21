@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="AegisOps — Human-Approved AI for Google Workspace">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070D19"/>
+      <stop offset="50%" stop-color="#0D1829"/>
+      <stop offset="100%" stop-color="#091220"/>
+    </linearGradient>
+    <radialGradient id="glowLeft" cx="18%" cy="48%" r="42%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowRight" cx="85%" cy="22%" r="38%">
+      <stop offset="0%" stop-color="#6366F1" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#6366F1" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#818CF8"/>
+    </linearGradient>
+    <linearGradient id="shieldFill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#132642"/>
+      <stop offset="100%" stop-color="#0A1628"/>
+    </linearGradient>
+    <linearGradient id="borderLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0"/>
+      <stop offset="30%" stop-color="#38BDF8" stop-opacity="0.45"/>
+      <stop offset="70%" stop-color="#818CF8" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#818CF8" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#94A3B8" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="320" rx="16" fill="url(#bg)"/>
+  <rect width="1200" height="320" rx="16" fill="url(#grid)"/>
+  <rect width="1200" height="320" rx="16" fill="url(#glowLeft)"/>
+  <rect width="1200" height="320" rx="16" fill="url(#glowRight)"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="318.5" rx="15.25" fill="none" stroke="#334155" stroke-opacity="0.65" stroke-width="1.5"/>
+
+  <!-- Subtle architectural node accents (right side) -->
+  <g stroke="#38BDF8" stroke-opacity="0.16" stroke-width="1.2" fill="none">
+    <path d="M 940 70 L 1030 70 L 1070 110 L 1140 110"/>
+    <path d="M 980 250 L 1060 250 L 1100 210 L 1150 210"/>
+    <path d="M 1030 70 L 1030 160 L 1120 160"/>
+    <circle cx="940" cy="70" r="3" fill="#38BDF8" fill-opacity="0.35"/>
+    <circle cx="1140" cy="110" r="3" fill="#818CF8" fill-opacity="0.35"/>
+    <circle cx="1120" cy="160" r="3.5" fill="#38BDF8" fill-opacity="0.4"/>
+    <circle cx="980" cy="250" r="3" fill="#818CF8" fill-opacity="0.3"/>
+    <circle cx="1150" cy="210" r="3" fill="#38BDF8" fill-opacity="0.35"/>
+  </g>
+
+  <!-- Shield Emblem -->
+  <g transform="translate(105, 62)">
+    <!-- Outer shield glow ring -->
+    <path d="M 92 4 L 172 34 L 172 102 C 172 146 138 179 92 194 C 46 179 12 146 12 102 L 12 34 Z"
+          fill="none" stroke="url(#accent)" stroke-opacity="0.22" stroke-width="8"/>
+    <!-- Main shield body -->
+    <path d="M 92 10 L 166 38 L 166 101 C 166 142 134 173 92 187 C 50 173 18 142 18 101 L 18 38 Z"
+          fill="url(#shieldFill)" stroke="url(#accent)" stroke-width="2.75"/>
+    <!-- Inner structural facet -->
+    <path d="M 92 26 L 150 48 L 150 99 C 150 131 124 156 92 168 C 60 156 34 131 34 99 L 34 48 Z"
+          fill="#0F2038" fill-opacity="0.65" stroke="#38BDF8" stroke-opacity="0.28" stroke-width="1.2"/>
+    <!-- Horizontal gate bar -->
+    <line x1="56" y1="98" x2="128" y2="98" stroke="#64748B" stroke-opacity="0.35" stroke-width="1.2" stroke-dasharray="4 4"/>
+    <!-- Approval checkmark -->
+    <path d="M 64 99 L 84 119 L 123 76"
+          fill="none" stroke="url(#accent)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Top apex diamond -->
+    <polygon points="92,40 97,46 92,52 87,46" fill="#38BDF8" fill-opacity="0.85"/>
+  </g>
+
+  <!-- Title & Subtitle -->
+  <g transform="translate(330, 128)">
+    <text x="0" y="0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif"
+          font-size="68" font-weight="750" letter-spacing="-1.5" fill="#F8FAFC">
+      Aegis<tspan fill="url(#accent)">Ops</tspan>
+    </text>
+    <text x="2" y="42" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif"
+          font-size="24" font-weight="500" letter-spacing="0.2" fill="#CBD5E1">
+      Human-Approved AI for Google Workspace
+    </text>
+    <text x="2" y="72" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif"
+          font-size="14.5" font-weight="400" letter-spacing="0.3" fill="#94A3B8">
+      Server-enforced approval gates · Least-privilege OAuth 2.0 + PKCE · Private MCP isolation · Redacted audit trail
+    </text>
+  </g>
+
+  <!-- Bottom divider -->
+  <line x1="80" y1="252" x2="1120" y2="252" stroke="url(#borderLine)" stroke-width="1"/>
+
+  <!-- Pipeline Pills -->
+  <g transform="translate(332, 271)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="600">
+    <rect x="0" y="0" width="76" height="26" rx="6" fill="#0F1F35" stroke="#334155" stroke-width="1"/>
+    <text x="38" y="17" text-anchor="middle" fill="#93C5FD">SENSE</text>
+    <text x="90" y="17" text-anchor="middle" fill="#475569">→</text>
+
+    <rect x="104" y="0" width="58" height="26" rx="6" fill="#0F1F35" stroke="#334155" stroke-width="1"/>
+    <text x="133" y="17" text-anchor="middle" fill="#93C5FD">SEE</text>
+    <text x="176" y="17" text-anchor="middle" fill="#475569">→</text>
+
+    <rect x="190" y="0" width="74" height="26" rx="6" fill="#0F1F35" stroke="#334155" stroke-width="1"/>
+    <text x="227" y="17" text-anchor="middle" fill="#A5B4FC">THINK</text>
+    <text x="278" y="17" text-anchor="middle" fill="#475569">→</text>
+
+    <rect x="292" y="0" width="110" height="26" rx="6" fill="#102944" stroke="#38BDF8" stroke-opacity="0.7" stroke-width="1.2"/>
+    <text x="347" y="17" text-anchor="middle" fill="#38BDF8">APPROVE</text>
+    <text x="416" y="17" text-anchor="middle" fill="#475569">→</text>
+
+    <rect x="430" y="0" width="58" height="26" rx="6" fill="#0F1F35" stroke="#334155" stroke-width="1"/>
+    <text x="459" y="17" text-anchor="middle" fill="#C4B5FD">ACT</text>
+    <text x="502" y="17" text-anchor="middle" fill="#475569">→</text>
+
+    <rect x="516" y="0" width="78" height="26" rx="6" fill="#0F1F35" stroke="#334155" stroke-width="1"/>
+    <text x="555" y="17" text-anchor="middle" fill="#94A3B8">AUDIT</text>
+  </g>
+</svg>
